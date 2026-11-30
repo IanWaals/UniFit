@@ -10,9 +10,9 @@
 <div id="sidebar">
   <div class="logo">UniFit</div>
  
-  <a href="#" class="active-page"><i class="fa fa-home"></i> Dashboard</a>
+  <a href="#"><i class="fa fa-home"></i> Dashboard</a>
   <a href="#"><i class="fa fa-book"></i> Vakken</a>
-  <a href="#"><i class="fa fa-calendar"></i> Rooster</a>
+  <a href="#" class="active-page"><i class="fa fa-calendar"></i> Rooster</a>
   <a href="#"><i class="fa fa-trophy"></i> Leaderboard</a>
   <a href="#"><i class="fa fa-folder-o"></i> Bronnen</a>
   <a href="#"><i class="fa fa-line-chart"></i> Cijfers</a>
