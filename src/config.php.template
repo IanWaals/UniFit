@@ -18,7 +18,8 @@ return [
     // Test mode: fakes the Supabase login so the page can be tested without a server.
     // SET TO false BEFORE DEPLOYING.
     // Test accounts (any other email/password counts as wrong credentials):
-    //   test@unifit.nl    / Test1234!  -> successful login
+    //   test@unifit.nl    / Test1234!  -> successful login as a student
+    //   teacher@unifit.nl / Test1234!  -> successful login as a teacher
     //   offline@unifit.nl / anything   -> simulates "server unreachable"
     //   limit@unifit.nl   / anything   -> simulates the Supabase rate limit (429)
     'mock_auth' => false,
@@ -43,6 +44,6 @@ return [
         'session_idle_minutes'  => 120,  // normal sessions expire after this much inactivity
 
         'allow_signup'          => false, // Allow account creation. Disabled for now.
-        'allow_password_reset'  => true,  // Show the "Forgot your password?" link.
+        'allow_password_reset'  => false, // Show the "Forgot your password?" link. Dropped for now (no mail).
     ],
 ];

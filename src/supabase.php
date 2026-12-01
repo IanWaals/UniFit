@@ -121,6 +121,8 @@ function store_auth(array $session): void
         'user'          => [
             'id'    => $session['user']['id'] ?? null,
             'email' => $session['user']['email'] ?? null,
+            // Only used by mock mode; real requests always get the role fresh from Supabase.
+            'app_metadata' => $session['user']['app_metadata'] ?? [],
         ],
     ];
 }
@@ -161,6 +163,25 @@ function current_user(): ?array
     return $user;
 }
 
+// ---------- Roles ----------
+// The role lives in app_metadata.role, which only the server (service_role / SQL) can change.
+// Never use user_metadata for this: users can edit that themselves.
+
+/** 'teacher' or 'student'. Anything missing or unknown counts as 'student' (least rights). */
+function user_role(array $user): string
+{
+    return ($user['app_metadata']['role'] ?? '') === 'teacher' ? 'teacher' : 'student';
+}
+
+/** Stop with 403 unless the user has this role. Call it on every role-specific page. */
+function require_role(array $user, string $role): void
+{
+    if (user_role($user) !== $role) {
+        http_response_code(403);
+        exit('You do not have access to this page.');
+    }
+}
+
 // ---------- Test mode (config 'mock_auth') ----------
 
 function mock_login(string $email, string $password): array
@@ -172,12 +193,17 @@ function mock_login(string $email, string $password): array
     if ($email === 'limit@unifit.nl') {
         return ['ok' => false, 'error' => 'rate_limited'];
     }
-    if ($email === 'test@unifit.nl' && $password === 'Test1234!') {
+    $mockRoles = ['test@unifit.nl' => 'student', 'teacher@unifit.nl' => 'teacher'];
+    if (isset($mockRoles[$email]) && $password === 'Test1234!') {
         return ['ok' => true, 'session' => [
             'access_token'  => 'mock-token',
             'refresh_token' => null,
             'expires_in'    => 3600,
-            'user'          => ['id' => 'mock-user', 'email' => $email],
+            'user'          => [
+                'id'           => 'mock-' . $mockRoles[$email],
+                'email'        => $email,
+                'app_metadata' => ['role' => $mockRoles[$email]],
+            ],
         ]];
     }
     return ['ok' => false, 'error' => 'invalid'];

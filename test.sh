@@ -13,8 +13,8 @@ fi
 
 echo "Starting Development Webserver on http://localhost:$PORT/login.php"
 if command -v php >/dev/null; then
-    php -S "localhost:$PORT" -t public
+    php -S "localhost:$PORT" -t public dev/router.php
 else
     podman run --rm -it -p "$PORT:$PORT" -v "$PWD:/app:Z" -w /app docker.io/library/php:8.3-cli \
-        php -S "0.0.0.0:$PORT" -t public
+        php -S "0.0.0.0:$PORT" -t public dev/router.php
 fi
