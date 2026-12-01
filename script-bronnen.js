@@ -19,16 +19,16 @@ function kiesBron(nummer) {
   var tekst = document.getElementById("bron-tekst");
 
   if (nummer == 1) {
-    titel.innerHTML = "Bron 1";
-    tekst.innerHTML = "De Tweede Wereldoorlog begon in 1939, toen Duitsland Polen binnenviel.";
+    titel.innerHTML = "§1 Opkomst van fascisme en nationaalsocialisme";
+    tekst.innerHTML = "In de jaren 20 en 30 van de 20e eeuw kwamen fascistische en nationaalsocialistische bewegingen op in Europa, waaronder Duitsland en Italië.";
   } else if (nummer == 2) {
-    titel.innerHTML = "Bron 2";
-    tekst.innerHTML = "Nederland werd op 10 mei 1940 door Duitsland binnengevallen en was vijf dagen later bezet.";
+    titel.innerHTML = "§2 Het begin en verloop van de oorlog";
+    tekst.innerHTML = "De Tweede Wereldoorlog begon in 1939, toen Duitsland Polen binnenviel. Het conflict breidde zich uit tot een wereldwijde oorlog met vele landen.";
   } else if (nummer == 3) {
-    titel.innerHTML = "Bron 3";
-    tekst.innerHTML = "Tijdens de bezetting waren er voedseltekorten, censuur en vervolging. Veel mensen kwamen in verzet.";
+    titel.innerHTML = "§3 Bezetting, verzet en de holocaust";
+    tekst.innerHTML = "Tijdens de bezetting van Nederland door Duitsland werden veel Joden vervolgd en gedeporteerd naar concentratiekampen. Er ontstond ook verzet tegen de bezetter.";
   } else if (nummer == 4) {
-    titel.innerHTML = "Bron 4";
-    tekst.innerHTML = "De Tweede Wereldoorlog eindigde in Europa in mei 1945. Nederland viert de bevrijding op 5 mei.";
+    titel.innerHTML = "§4 Het einde van de oorlog";
+    tekst.innerHTML = "De oorlog eindigde in 1945 met de overgave van Duitsland en Japan. Nederland werd bevrijd door de geallieerden, en het land begon aan de wederopbouw.";
   }
 }
