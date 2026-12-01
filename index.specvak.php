@@ -53,10 +53,10 @@
       <div class="subject-columns">
 
         <div class="chapters">
-          <a href="#">§4.1 De Verlichting</a>
-          <a href="#">§4.2 De Amerikaanse Revolutie</a>
-          <a href="#">§4.3 De Franse Revolutie</a>
-          <a href="#">§4.4 Napoleon</a>
+          <a href="#">§5.1 Opkomst van fascisme en nationaalsocialisme</a>
+          <a href="#">§5.2 Het begin en verloop van de oorlog</a>
+          <a href="#">§5.3 Bezetting, verzet en de holocaust</a>
+          <a href="#">§5.4 Het einde van de oorlog</a>
         </div>
 
         <div class="practice">
