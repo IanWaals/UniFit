@@ -20,11 +20,11 @@ $sampleStudent = $students[0];
 <div id="sidebar">
   <div class="logo">UniFit</div>
 
-  <a href="#" class="active-page"><i class="fa fa-home"></i> Dashboard</a>
-  <a href="#"><i class="fa fa-book"></i> Vakken</a>
-  <a href="#"><i class="fa fa-calendar"></i> Rooster</a>
-  <a href="#"><i class="fa fa-trophy"></i> Leaderboard</a>
-  <a href="#"><i class="fa fa-folder-o"></i> Bronnen</a>
+  <a href="index.php" class="active-page"><i class="fa fa-home"></i> Dashboard</a>
+  <a href="index-vakken.php"><i class="fa fa-book"></i> Vakken</a>
+  <a href="index.php"><i class="fa fa-calendar"></i> Rooster</a>
+  <a href="index.php"><i class="fa fa-trophy"></i> Leaderboard</a>
+  <a href="index-bron.php"><i class="fa fa-folder-o"></i> Bronnen</a>
   <a href="#"><i class="fa fa-line-chart"></i> Cijfers</a>
 
   <div class="sidebar-bottom">
@@ -43,15 +43,15 @@ $sampleStudent = $students[0];
 
   <h1>Vakken</h1>
   <div class="subjects-list">
-    <a href="#">Aardrijkskunde</a>
-    <a href="#">Engels</a>
-    <a href="#">Wiskunde</a>
-    <a href="#">Nederlands</a>
-    <a href="#">Geschiedenis</a>
-    <a href="#">Biologie</a>
-    <a href="#">Economie</a>
-    <a href="#">Lichamelijke opvoeding</a>
-    <a href="#">Scheikunde</a>
+    <a href="index.specvak.php">Aardrijkskunde</a>
+    <a href="index.specvak.php">Engels</a>
+    <a href="index.specvak.php">Wiskunde</a>
+    <a href="index.specvak.php">Nederlands</a>
+    <a href="index.specvak.php">Geschiedenis</a>
+    <a href="index.specvak.php">Biologie</a>
+    <a href="index.specvak.php">Economie</a>
+    <a href="index.specvak.php">Lichamelijke opvoeding</a>
+    <a href="index.specvak.php">Scheikunde</a>
   </div>
 
   <div class="schedule-and-leaderboard">
