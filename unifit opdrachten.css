@@ -85,7 +85,7 @@ body {
   }
 .extra{
     flex: 1;
-    padding: 15px;
+    padding: 10px;
   }
 .kleuredarkmode{
     flex: 1;
@@ -96,6 +96,7 @@ body {
     padding:8px;
     font-size: 25px;
     color: #D6D6D6;
+    border-radius: 25px;
   }
 .nextkleuredarkmode{
   float: right;
@@ -107,6 +108,7 @@ body {
     font-size: 25px;
     text-align: left;
     color: #D6D6D6;
+    border-radius: 25px;
   }
   .onderkleuredarkmode{
     float: bottom;
@@ -117,6 +119,7 @@ body {
     padding:8px;
     font-size: 25px;
     color: #D6D6D6;
+    border-radius: 25px;
   }
 .nextextra{
   float: right;
@@ -131,7 +134,13 @@ body {
     padding:10px;
     font-size: 20px;
     color: #D6D6D6;
+    border-radius: 25px;
   }
+.beter{
+  flex: 1;
+  padding: 15px;
+  background-color: #101010;
+}
 body {
     background: linear-gradient(135deg, #344B32, #1B251C);
 }
