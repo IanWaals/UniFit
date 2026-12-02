@@ -11,11 +11,11 @@
   <div id="sidebar">
     <div class="logo">UniFit</div>
 
-    <a href="#"><i class="fa fa-home"></i> Dashboard</a>
-    <a href="#" class="active-page"><i class="fa fa-book"></i> Vakken</a>
-    <a href="#"><i class="fa fa-calendar"></i> Rooster</a>
-    <a href="#"><i class="fa fa-trophy"></i> Leaderboard</a>
-    <a href="#"><i class="fa fa-folder-o"></i> Bronnen</a>
+    <a href="index.php"><i class="fa fa-home"></i> Dashboard</a>
+    <a href="index-vakken.php" class="active-page"><i class="fa fa-book"></i> Vakken</a>
+    <a href="index.php"><i class="fa fa-calendar"></i> Rooster</a>
+    <a href="index.php"><i class="fa fa-trophy"></i> Leaderboard</a>
+    <a href="index-bron.php"><i class="fa fa-folder-o"></i> Bronnen</a>
     <a href="#"><i class="fa fa-line-chart"></i> Cijfers</a>
 
     <div class="sidebar-bottom">
@@ -36,7 +36,7 @@
     <div class="subject-page">
 
       <h4 class="continue-label">Hier was je gebleven</h4>
-      <a href="#" class="continue-card"><small>§4.2</small><br><b>Opdracht 6</b></a>
+      <a href="index-bron.php" class="continue-card"><small>§4.2</small><br><b>Opdracht 6</b></a>
 
       <div class="dropdown">
         <button class="dropbtn" onclick="toggleDropdown()">Hoofdstukken <i class="fa fa-caret-down"></i></button>
@@ -61,9 +61,9 @@
 
         <div class="practice">
           <h4>Versterk jezelf</h4>
-          <a href="#"><small>§4.3</small><br><b>Opdracht 9</b></a>
-          <a href="#"><small>§4.1</small><br><b>Opdracht 4</b></a>
-          <a href="#"><small>§4.2</small><br><b>Opdracht 7</b></a>
+          <a href="index-bron.php"><small>§4.3</small><br><b>Opdracht 9</b></a>
+          <a href="index-bron.php"><small>§4.1</small><br><b>Opdracht 4</b></a>
+          <a href="index-bron.php"><small>§4.2</small><br><b>Opdracht 7</b></a>
         </div>
 
       </div>
