@@ -24,3 +24,13 @@ body{
      display: flex;
      justify-content: center;
 }
+
+/* Spacing inside the login card (replaces the <br>s from the mockup) */
+#login-form label[for="email"],
+#login-form label[for="password"] {
+    display: block;
+}
+
+#login-form > div + div {
+    margin-top: 1em;
+}

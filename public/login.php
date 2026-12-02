@@ -106,52 +106,55 @@ $disabled = $lockoutSeconds > 0 ? ' disabled' : '';
     <body>
 
         <main class="login-box">
-            <h1 id="login-box-title">Please sign in with your Unifit account.</h1>
+            <div class="fol">
+                <div class="extra">
+                    <h1 id="login-box-title">Please sign in with your Unifit account.</h1>
 
-            <form id="login-form" method="post" action="login.php" novalidate
-                  data-lockout-seconds="<?= $lockoutSeconds ?>">
-                <?= csrf_field() ?>
+                    <form id="login-form" method="post" action="login.php" novalidate
+                          data-lockout-seconds="<?= $lockoutSeconds ?>">
+                        <?= csrf_field() ?>
 
-                <div>
-                    <label for="email">Username</label>
-                    <input class="usernameinput-box" type="email" id="email" name="email"
-                       value="<?= e($oldEmail) ?>"
-                       placeholder="u123456@unifit.org" autocomplete="username" required<?= $disabled ?>>
-                </div>
+                        <div>
+                            <label for="email">Username</label>
+                            <input class="usernameinput-box" type="email" id="email" name="email"
+                               value="<?= e($oldEmail) ?>"
+                               placeholder="u123456@unifit.org" autocomplete="username" required<?= $disabled ?>>
+                        </div>
 
-                <div>
-                    <label for="password">Password</label>
-                    <input class="password-input-box" type="password" id="password" name="password"
-                       placeholder="Your password" autocomplete="current-password" required<?= $disabled ?>
-                       <?= $oldEmail !== '' && !$disabled ? 'autofocus' : '' ?>>
-                </div>
+                        <div>
+                            <label for="password">Password</label>
+                            <input class="password-input-box" type="password" id="password" name="password"
+                               placeholder="Your password" autocomplete="current-password" required<?= $disabled ?>
+                               <?= $oldEmail !== '' && !$disabled ? 'autofocus' : '' ?>>
+                        </div>
 
-                <?php if ($sec['allow_session_cookies']): ?>
-                <div id="kmsi-row">
-                    <label for="kmsi">Keep me Signed in</label>
-                    <input class="checkbox" type="checkbox" id="kmsi" name="kmsi" value="1"<?= $disabled ?>>
-                </div>
-                <?php endif; ?>
+                        <?php if ($sec['allow_session_cookies']): ?>
+                        <div id="kmsi-row">
+                            <label for="kmsi">Keep me Signed in</label>
+                            <input class="checkbox" type="checkbox" id="kmsi" name="kmsi" value="1"<?= $disabled ?>>
+                        </div>
+                        <?php endif; ?>
 
-                <p id="form-status" role="status" aria-live="polite"
-                   class="<?= e($flash['type'] ?? '') ?>"><?= e($flash['message'] ?? '') ?></p>
+                        <p id="form-status" role="status" aria-live="polite"
+                           class="<?= e($flash['type'] ?? '') ?>"><?= e($flash['message'] ?? '') ?></p>
 
-                <div id="submission-area">
-                    <button type="submit" class="login-btn login-btn-primary"<?= $disabled ?>>Log in</button>
-                    <?php if ($sec['allow_signup']): ?>
-                    <a href="signup.php" id="signup-link" class="login-btn">Sign up</a>
+                        <div id="submission-area">
+                            <button type="submit" class="login-btn login-btn-primary"<?= $disabled ?>>Log in</button>
+                            <?php if ($sec['allow_signup']): ?>
+                            <a href="signup.php" id="signup-link" class="login-btn">Sign up</a>
+                            <?php endif; ?>
+                        </div>
+                    </form>
+
+                    <?php if ($sec['allow_password_reset']): ?>
+                    <p id="passwd-rst-str">
+                        Forgot your password? Click <a href="resetpass.php">here</a> to recover it.
+                    </p>
                     <?php endif; ?>
+
+                    <p id="copyright-str">&copy; <?= date('Y') ?> Unifit.org</p>
                 </div>
-            </form>
-
-            <?php if ($sec['allow_password_reset']): ?>
-            <p id="passwd-rst-str">
-                Forgot your password? Click <a href="resetpass.php">here</a> to recover it.
-            </p>
-            <?php endif; ?>
-
-            <p id="copyright-str">&copy; <?= date('Y') ?> Unifit.org</p>
-
+            </div>
         </main>
 
     </body>
