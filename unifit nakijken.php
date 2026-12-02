@@ -30,6 +30,7 @@
 
 <button id="menu-button" onclick="toggleMenu()">☰</button>
 
+<div class="beter">
 <div class="extra">
     <div class="container">
     <div class="extra">
@@ -65,6 +66,9 @@
 <!--functie-->
     </div>
   </div>
+</div>
+</div>
+  
 <script>
   function toggleMenu() {
   var sidebar = document.getElementById("sidebar");
