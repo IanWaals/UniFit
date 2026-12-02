@@ -1,3 +1,12 @@
+<?php
+
+include "src/dbConnect.php";
+$students = getStudents();
+$leaderboard = getLeaderBoard();
+$sampleStudent = $students[0];
+
+?>
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -11,11 +20,11 @@
 <div id="sidebar">
   <div class="logo">UniFit</div>
 
-  <a href="#" class="active-page"><i class="fa fa-home"></i> Dashboard</a>
-  <a href="#"><i class="fa fa-book"></i> Vakken</a>
-  <a href="#"><i class="fa fa-calendar"></i> Rooster</a>
-  <a href="#"><i class="fa fa-trophy"></i> Leaderboard</a>
-  <a href="#"><i class="fa fa-folder-o"></i> Bronnen</a>
+  <a href="index.php" class="active-page"><i class="fa fa-home"></i> Dashboard</a>
+  <a href="index-vakken.php"><i class="fa fa-book"></i> Vakken</a>
+  <a href="index.php"><i class="fa fa-calendar"></i> Rooster</a>
+  <a href="index.php"><i class="fa fa-trophy"></i> Leaderboard</a>
+  <a href="index-bron.php"><i class="fa fa-folder-o"></i> Bronnen</a>
   <a href="#"><i class="fa fa-line-chart"></i> Cijfers</a>
 
   <div class="sidebar-bottom">
@@ -25,21 +34,24 @@
   </div>
 </div>
 
-<button id="menu-button" onclick="toggleMenu()">☰</button>
+<div>
+  <button id="menu-button" onclick="toggleMenu()">☰</button>
+  <p>Welcome to UniFit, <?php echo $sampleStudent['full_name'] ?></p>
+</div>
 
 <div id="content">
 
   <h1>Vakken</h1>
   <div class="subjects-list">
-    <a href="#">Aardrijkskunde</a>
-    <a href="#">Engels</a>
-    <a href="#">Wiskunde</a>
-    <a href="#">Nederlands</a>
-    <a href="#">Geschiedenis</a>
-    <a href="#">Biologie</a>
-    <a href="#">Economie</a>
-    <a href="#">Lichamelijke opvoeding</a>
-    <a href="#">Scheikunde</a>
+    <a href="index.specvak.php">Aardrijkskunde</a>
+    <a href="index.specvak.php">Engels</a>
+    <a href="index.specvak.php">Wiskunde</a>
+    <a href="index.specvak.php">Nederlands</a>
+    <a href="index.specvak.php">Geschiedenis</a>
+    <a href="index.specvak.php">Biologie</a>
+    <a href="index.specvak.php">Economie</a>
+    <a href="index.specvak.php">Lichamelijke opvoeding</a>
+    <a href="index.specvak.php">Scheikunde</a>
   </div>
 
   <div class="schedule-and-leaderboard">
@@ -88,15 +100,13 @@
             <th>Naam</th>
             <th>Score</th>
           </tr>
-          <tr><td>1</td><td>Mark Rutte</td><td>985</td></tr>
-          <tr><td>2</td><td>Willem Alexander</td><td>920</td></tr>
-          <tr><td>3</td><td>Jan Smit</td><td>875</td></tr>
-          <tr><td>4</td><td>Gerard Joling</td><td>830</td></tr>
-          <tr><td>5</td><td>Sierd de Vos</td><td>790</td></tr>
-          <tr><td>6</td><td>Vincent van Gogh</td><td>745</td></tr>
-          <tr><td>7</td><td>Geert Wilders</td><td>700</td></tr>
-          <tr><td>8</td><td>Hans Klok</td><td>655</td></tr>
-          <tr><td>9</td><td>Ben Strik</td><td>610</td></tr>
+          <?php 
+          $counter = 0;
+          foreach($leaderboard as $student) {
+            $counter += 1;
+            ?><tr><td><?php echo $counter; ?></td><td><?php echo $student['full_name']; ?></td><td><?php echo $student['score']; ?></td></tr><?php
+          }
+          ?>
         </table>
       </div>
     </div>
