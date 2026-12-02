@@ -106,6 +106,8 @@ $disabled = $lockoutSeconds > 0 ? ' disabled' : '';
     <body>
 
         <main class="login-box">
+<div class="fol">
+                <div class="extra">
             <h1 id="login-box-title">Please sign in with your Unifit account.</h1>
 
             <form id="login-form" method="post" action="login.php" novalidate
@@ -151,7 +153,8 @@ $disabled = $lockoutSeconds > 0 ? ' disabled' : '';
             <?php endif; ?>
 
             <p id="copyright-str">&copy; <?= date('Y') ?> Unifit.org</p>
-
+                </div>
+</div>
         </main>
 
     </body>
