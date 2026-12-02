@@ -34,3 +34,24 @@ body{
 #login-form > div + div {
     margin-top: 1em;
 }
+
+/* Show/Hide password button */
+.password-toggle {
+    margin-left: 0.5em;
+    padding: 0.2em 0.8em;
+    font-family: inherit;
+    color: #dedede;
+    background: transparent;
+    border: 1px solid #dedede;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.password-toggle:hover:not(:disabled) {
+    background: #344B32;
+}
+
+.password-toggle:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

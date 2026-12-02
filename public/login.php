@@ -101,6 +101,7 @@ $disabled = $lockoutSeconds > 0 ? ' disabled' : '';
         <link rel="stylesheet" href="css/login-page.css">
         <!-- Optional: only makes the lockout countdown tick. The page works without JavaScript. -->
         <script src="js/lockout.js" defer></script>
+        <script src="js/password-toggle.js" defer></script>
     </head>
 
     <body>
@@ -126,6 +127,9 @@ $disabled = $lockoutSeconds > 0 ? ' disabled' : '';
                             <input class="password-input-box" type="password" id="password" name="password"
                                placeholder="Your password" autocomplete="current-password" required<?= $disabled ?>
                                <?= $oldEmail !== '' && !$disabled ? 'autofocus' : '' ?>>
+                            <button type="button" id="password-toggle" class="password-toggle"
+                                    aria-controls="password" aria-pressed="false" aria-label="Show password"
+                                    hidden<?= $disabled ?>>Show</button>
                         </div>
 
                         <?php if ($sec['allow_session_cookies']): ?>
