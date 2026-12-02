@@ -1,11 +1,12 @@
 body{
   font-family: "Poppins", sans-serif;
+  color: #dedede;
   margin: 0;
   min-height: 100vh;
   background: linear-gradient(135deg, #344B32, #1B251C);
 }
 
-.extra{
+.login-box{
     border-style: solid;
     border-width: 1px;
     border-color: #dedede;
@@ -13,12 +14,10 @@ body{
     background: #202020;
     padding: 15px;
     flex-direction: column;
-    
+    text-align: center;    
 }
 
 .fol{
-    font-family: "poppins", sans-serif;
-    color: #dedede;
     flex: 1;
     padding: 150px;
      display: flex;
