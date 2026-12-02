@@ -21,11 +21,11 @@ $sampleTeacher = $teachers[0];
 <div id="sidebar">
   <div class="logo">UniFit</div>
 
-  <a href="#" class="active-page"><i class="fa fa-home"></i> Dashboard</a>
-  <a href="#"><i class="fa fa-users"></i> Klassen</a>
-  <a href="#"><i class="fa fa-calendar"></i> Rooster</a>
-  <a href="#"><i class="fa fa-trophy"></i> Leaderboard</a>
-  <a href="#"><i class="fa fa-bell"></i> Meldingen</a>
+  <a href="index-docent.php" class="active-page"><i class="fa fa-home"></i> Dashboard</a>
+  <a href="index-klassen.php"><i class="fa fa-users"></i> Klassen</a>
+  <a href="index-docent.php"><i class="fa fa-calendar"></i> Rooster</a>
+  <a href="index-docent.php"><i class="fa fa-trophy"></i> Leaderboard</a>
+  <a href="index-docent.php"><i class="fa fa-bell"></i> Meldingen</a>
 
   <div class="sidebar-bottom">
     <a href="#"><i class="fa fa-cog"></i> Instellingen</a>
