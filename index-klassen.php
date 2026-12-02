@@ -11,11 +11,11 @@
 <div id="sidebar">
   <div class="logo">UniFit</div>
 
-  <a href="#" class="active-page"><i class="fa fa-home"></i> Dashboard</a>
-  <a href="#"><i class="fa fa-users"></i> Klassen</a>
-  <a href="#"><i class="fa fa-calendar"></i> Rooster</a>
-  <a href="#"><i class="fa fa-trophy"></i> Leaderboard</a>
-  <a href="#"><i class="fa fa-bell"></i> Meldingen</a>
+  <a href="index-docent.php" class="active-page"><i class="fa fa-home"></i> Dashboard</a>
+  <a href="index-klassen.php"><i class="fa fa-users"></i> Klassen</a>
+  <a href="index-docent.php"><i class="fa fa-calendar"></i> Rooster</a>
+  <a href="index-docent.php"><i class="fa fa-trophy"></i> Leaderboard</a>
+  <a href="index-docent.php"><i class="fa fa-bell"></i> Meldingen</a>
 
   <div class="sidebar-bottom">
     <a href="#"><i class="fa fa-cog"></i> Instellingen</a>
@@ -33,7 +33,7 @@
 
     <div class="responsive">
       <div class="gallery">
-        <a href="#">
+        <a href="index-specklas.php">
           <img src="https://www.deeeuw.nl/upload/thumbs/600x450_841-2010_2011_A3A.jpg">
         </a>
         <div class="desc">NL-01</div>
@@ -42,7 +42,7 @@
 
     <div class="responsive">
       <div class="gallery">
-        <a href="#">
+        <a href="index-specklas.php">
           <img src="https://www.heugem.net/foto/overige/klassefoto/middelbaar/0506klassefotobanti3.jpg">
         </a>
         <div class="desc">EN-01</div>
@@ -51,7 +51,7 @@
 
     <div class="responsive">
       <div class="gallery">
-        <a href="#">
+        <a href="index-specklas.php">
           <img src="https://www.heugem.net/foto/overige/klassefoto/middelbaar/Klassefotoh2b.jpg" alt="Wiskunde">
         </a>
         <div class="desc">NL-02</div>
@@ -60,7 +60,7 @@
 
     <div class="responsive">
       <div class="gallery">
-        <a href="#">
+        <a href="index-specklas.php">
           <img src="https://www.deeeuw.nl/upload/125-1992-1993_Havo_4b.jpg" alt="Nederlands">
         </a>
         <div class="desc">EN-02</div>
@@ -69,7 +69,7 @@
 
     <div class="responsive">
       <div class="gallery">
-        <a href="#">
+        <a href="index-specklas.php">
           <img src="https://thumbs.dreamstime.com/b/de-zegel-van-het-voorbeeld-28420393.jpg" alt="Geschiedenis">
         </a>
         <div class="desc">NL-03</div>
@@ -78,7 +78,7 @@
 
     <div class="responsive">
       <div class="gallery">
-        <a href="#">
+        <a href="index-specklas.php">
           <img src="https://thumbs.dreamstime.com/b/de-zegel-van-het-voorbeeld-28420393.jpg" alt="Biologie">
         </a>
         <div class="desc">EN-03</div>
@@ -87,7 +87,7 @@
 
     <div class="responsive">
       <div class="gallery">
-        <a href="#">
+        <a href="index-specklas.php">
           <img src="https://thumbs.dreamstime.com/b/de-zegel-van-het-voorbeeld-28420393.jpg" alt="Scheikunde">
         </a>
         <div class="desc">NL-04</div>
@@ -96,7 +96,7 @@
 
     <div class="responsive">
       <div class="gallery">
-        <a href="#">
+        <a href="index-specklas.php">
           <img src="https://thumbs.dreamstime.com/b/de-zegel-van-het-voorbeeld-28420393.jpg" alt="Economie">
         </a>
         <div class="desc">EN-04</div>
@@ -105,7 +105,7 @@
 
     <div class="responsive">
       <div class="gallery">
-        <a href="#">
+        <a href="index-specklas.php">
           <img src="https://thumbs.dreamstime.com/b/de-zegel-van-het-voorbeeld-28420393.jpg" alt="Lichamelijke opvoeding">
         </a>
         <div class="desc">NL-05</div>
