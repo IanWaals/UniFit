@@ -2,8 +2,6 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <html>
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<head>
   <title>UniFit</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap">
@@ -28,6 +26,9 @@
 </div>
 
 <button id="menu-button" onclick="toggleMenu()">☰</button>
+
+<div class="extra">
+<div class="beter">
 <div class="extra">
   <div class="extra">
     <div class="progressie">
@@ -47,7 +48,6 @@
         </div>
         <div class="onderkleuredarkmode">
           <p1>andwoord</p1>
-<!--textvak naar onder-->
 <!--database in-->
       </div>
       </div>
@@ -60,6 +60,15 @@
       </div>
       </div>
     </div>
+  </div>
+</div>
+  
+  <div class="nextextra">
+    <div class="nextkleuredarkmode">
+      <p1>next</p1>
+<!--functie-->
+    </div>
+  </div>
   </div>
 
   
