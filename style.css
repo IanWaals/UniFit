@@ -20,7 +20,7 @@ body {
 #sidebar .logo {
   font-size: 32px;
   font-weight: bold;
-  color: #9CCB8A;
+  color: #668F57;
   padding: 20px 32px 30px;
 }
 
@@ -186,7 +186,7 @@ td:last-child {
 }
 
 tr:hover td {
-  background-color: #9CCB8A;
+  background-color: #668F57;
   transition: 0.5s;
 }
 
