@@ -23,7 +23,13 @@ if (!is_string($chosenSubject) || !isset($subjectOptions[$chosenSubject])) {
   exit;
 }
 
-$subject = $subjectOptions[$chosenSubject];
+$subjectBridge = $subjectOptions[$chosenSubject];
+$subjectFinal = "";
+foreach($subjects as $subject) {
+  if ($subjectBridge == $subject['subject_id']) {
+    $subjectFinal = $subject['name'];
+  }
+} 
 
 //get random assignment from subject
 $subjectAssignments = [];
@@ -33,7 +39,6 @@ foreach ($assignments as $assignment) {
   } 
 }
 $specificAssignment = $subjectAssignments[rand(0, count($subjectAssignments))];
-var_dump($specificAssignment);
 
 ?>
 
@@ -69,7 +74,7 @@ var_dump($specificAssignment);
   <div id="content">
 
     <div class="banner">
-      <h2><?php echo $subject; ?></h2>
+      <h2><?php echo $subjectFinal; ?></h2>
     </div>
 
     <div class="subject-page">
@@ -80,7 +85,7 @@ var_dump($specificAssignment);
       <div class="subject-columns">
 
         <div class="chapters">
-          <p>Alle hoofdstukken</p>
+          <h4 class=continue-label>Alle hoofdstukken</h4>
           <!-- <a href="index-bron.php">§5.1 Opkomst van fascisme en nationaalsocialisme</a>
           <a href="index-bron.php">§5.2 Het begin en verloop van de oorlog</a>
           <a href="index-bron.php">§5.3 Bezetting, verzet en de holocaust</a>
