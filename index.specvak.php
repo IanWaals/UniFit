@@ -25,20 +25,25 @@ if (!is_string($chosenSubject) || !isset($subjectOptions[$chosenSubject])) {
 
 $subjectBridge = $subjectOptions[$chosenSubject];
 $subjectFinal = "";
-foreach($subjects as $subject) {
+foreach ($subjects as $subject) {
   if ($subjectBridge == $subject['subject_id']) {
     $subjectFinal = $subject['subject_name'];
   }
-} 
+}
 
-//get random assignment from subject
+// get assignments for the chosen subject
 $subjectAssignments = [];
 foreach ($assignments as $assignment) {
-  if ($assignment['subject_id'] == $subject) {
-    array_push($subjectAssignments, $assignment);
-  } 
+  if ($assignment['subject_id'] == $subjectBridge) {
+    $subjectAssignments[] = $assignment;
+  }
 }
-$specificAssignment = $subjectAssignments[rand(0, count($subjectAssignments))];
+
+// pick a random one, only if there are any
+$specificAssignment = null;
+if (!empty($subjectAssignments)) {
+  $specificAssignment = $subjectAssignments[array_rand($subjectAssignments)];
+}
 
 ?>
 
@@ -74,29 +79,25 @@ $specificAssignment = $subjectAssignments[rand(0, count($subjectAssignments))];
   <div id="content">
 
     <div class="banner">
-      <h2><?php echo $subjectFinal; ?></h2>
+      <h2><?php echo htmlspecialchars($subjectFinal); ?></h2>
     </div>
 
     <div class="subject-page">
 
       <h4 class="continue-label">Hier was je gebleven</h4>
-      <a href="index-bron.php" class="continue-card"><small>§4.2</small><br><b><?php echo $specificAssignment['assignment_name']; ?></b></a>
+      <a href="index-bron.php" class="continue-card"><small>§4.2</small><br><b><?php echo htmlspecialchars($specificAssignment['assignment_name'] ?? 'Nog geen opdrachten'); ?></b></a>
 
       <div class="subject-columns">
 
         <div class="chapters">
-          <h4 class=continue-label>Alle hoofdstukken</h4>
+          <h4 class="continue-label">Alle hoofdstukken</h4>
           <!-- <a href="index-bron.php">§5.1 Opkomst van fascisme en nationaalsocialisme</a>
           <a href="index-bron.php">§5.2 Het begin en verloop van de oorlog</a>
           <a href="index-bron.php">§5.3 Bezetting, verzet en de holocaust</a>
           <a href="index-bron.php">§5.4 Het einde van de oorlog</a> -->
-          <?php
-          foreach ($assignments as $assignment) {
-            if ($assignment['subject_id'] == $subject) {
-              ?><a href=""><?php echo $assignment['assignment_name']; ?></a><?php
-            } 
-          }
-          ?>
+          <?php foreach ($subjectAssignments as $assignment): ?>
+            <a href=""><?php echo htmlspecialchars($assignment['assignment_name']); ?></a>
+          <?php endforeach; ?>
         </div>
 
         <div class="practice">
