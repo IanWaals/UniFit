@@ -1,4 +1,46 @@
-  <!DOCTYPE html>
+<?php
+
+$subject = "";
+if (isset($_GET['subject'])) {
+  $chosenSubject = $_GET['subject'];
+} else {
+  header("location: index.php")
+}
+switch ($chosenSubject) {
+  case "geo":
+    $subject == "geography"
+    break;
+  case "eng":
+    $subject == "english"
+    break;
+  case "mat":
+    $subject == "mathematics"
+    break;
+  case "ned":
+    $subject == "dutch"
+    break;
+  case "his":
+    $subject == "history"
+    break;
+  case "bio":
+    $subject == "biology"
+    break;
+  case "eco":
+    $subject == "economics"
+    break;
+  case "pe":
+    $subject == "physical education"
+    break;
+  case "chem":
+    $subject == "chemistry"
+    break;
+  default:
+    header("locaction: index.php");
+}
+
+?>
+
+<!DOCTYPE html>
   <html>
   <head>
     <title>UniFit</title>
@@ -30,7 +72,7 @@
   <div id="content">
 
     <div class="banner">
-      <h2>Geschiedenis</h2>
+      <h2><?php echo $subject; ?></h2>
     </div>
 
     <div class="subject-page">
