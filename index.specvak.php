@@ -27,7 +27,7 @@ $subjectBridge = $subjectOptions[$chosenSubject];
 $subjectFinal = "";
 foreach($subjects as $subject) {
   if ($subjectBridge == $subject['subject_id']) {
-    $subjectFinal = $subject['name'];
+    $subjectFinal = $subject['subject_name'];
   }
 } 
 
