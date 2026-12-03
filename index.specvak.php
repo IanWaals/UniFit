@@ -1,42 +1,25 @@
 <?php
 
-$subject = "";
-if (isset($_GET['subject'])) {
-  $chosenSubject = $_GET['subject'];
-} else {
-  header("location: index.php")
+$subjects = [
+  "geo"  => "geography",
+  "eng"  => "english",
+  "mat"  => "mathematics",
+  "ned"  => "dutch",
+  "his"  => "history",
+  "bio"  => "biology",
+  "eco"  => "economics",
+  "pe"   => "physical education",
+  "chem" => "chemistry",
+];
+
+$chosenSubject = $_GET['subject'] ?? "";
+
+if (!is_string($chosenSubject) || !isset($subjects[$chosenSubject])) {
+  header("Location: index.php");
+  exit;
 }
-switch ($chosenSubject) {
-  case "geo":
-    $subject == "geography"
-    break;
-  case "eng":
-    $subject == "english"
-    break;
-  case "mat":
-    $subject == "mathematics"
-    break;
-  case "ned":
-    $subject == "dutch"
-    break;
-  case "his":
-    $subject == "history"
-    break;
-  case "bio":
-    $subject == "biology"
-    break;
-  case "eco":
-    $subject == "economics"
-    break;
-  case "pe":
-    $subject == "physical education"
-    break;
-  case "chem":
-    $subject == "chemistry"
-    break;
-  default:
-    header("locaction: index.php");
-}
+
+$subject = $subjects[$chosenSubject];
 
 ?>
 
