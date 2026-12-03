@@ -88,7 +88,7 @@ var_dump($specificAssignment);
           <?php
           foreach ($assignments as $assignment) {
             if ($assignment['subject_id'] == $subject) {
-              ?><a href=""><?php echo $assignment['assignment_name']</a><?php
+              ?><a href=""><?php echo $assignment['assignment_name']; ?></a><?php
             } 
           }
           ?>
