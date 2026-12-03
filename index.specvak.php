@@ -29,10 +29,10 @@ $subject = $subjectOptions[$chosenSubject];
 $subjectAssignments = [];
 foreach ($assignments as $assignment) {
   if ($assignment['subject_id'] == $subject) {
-    array_push($subjectAssignments, $assignment)
+    array_push($subjectAssignments, $assignment);
   } 
 }
-$specificAssignment = $subjectAssignments[rand(0, count($subjectAssignments))]
+$specificAssignment = $subjectAssignments[rand(0, count($subjectAssignments))];
 var_dump($specificAssignment);
 
 ?>
@@ -75,27 +75,23 @@ var_dump($specificAssignment);
     <div class="subject-page">
 
       <h4 class="continue-label">Hier was je gebleven</h4>
-      <a href="index-bron.php" class="continue-card"><small>§4.2</small><br><b>Opdracht 6</b></a>
-
-      <div class="dropdown">
-        <button class="dropbtn" onclick="toggleDropdown()">Hoofdstukken <i class="fa fa-caret-down"></i></button>
-        <div class="dropdown-content">
-          <a href="#">H1: Tijd van ontdekkers en hervormbers</a>
-          <a href="#">H2: Tijd van regenten en vorsten</a>
-          <a href="#">H3: Tijd van pruiken en revoluties</a>
-          <a href="#">H4: Tijd van burgers en stoommachines</a>
-          <a href="#">H5: Tijd van wereldoorlogen</a>
-          <a href="#">H6: Tijd van televisie en computer</a>
-        </div>
-      </div>
+      <a href="index-bron.php" class="continue-card"><small>§4.2</small><br><b><?php echo $specificAssignment['assignment_name']; ?></b></a>
 
       <div class="subject-columns">
 
         <div class="chapters">
-          <a href="index-bron.php">§5.1 Opkomst van fascisme en nationaalsocialisme</a>
+          <p>Alle hoofdstukken</p>
+          <!-- <a href="index-bron.php">§5.1 Opkomst van fascisme en nationaalsocialisme</a>
           <a href="index-bron.php">§5.2 Het begin en verloop van de oorlog</a>
           <a href="index-bron.php">§5.3 Bezetting, verzet en de holocaust</a>
-          <a href="index-bron.php">§5.4 Het einde van de oorlog</a>
+          <a href="index-bron.php">§5.4 Het einde van de oorlog</a> -->
+          <?php
+          foreach ($assignments as $assignment) {
+            if ($assignment['subject_id'] == $subject) {
+              ?><a href=""><?php echo $assignment['assignment_name']</a><?php
+            } 
+          }
+          ?>
         </div>
 
         <div class="practice">
