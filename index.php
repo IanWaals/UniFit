@@ -43,15 +43,15 @@ $sampleStudent = $students[0];
 
   <h1>Vakken</h1>
   <div class="subjects-list">
-    <a href="index.specvak.php">Aardrijkskunde</a>
-    <a href="index.specvak.php">Engels</a>
-    <a href="index.specvak.php">Wiskunde</a>
-    <a href="index.specvak.php">Nederlands</a>
-    <a href="index.specvak.php">Geschiedenis</a>
-    <a href="index.specvak.php">Biologie</a>
-    <a href="index.specvak.php">Economie</a>
-    <a href="index.specvak.php">Lichamelijke opvoeding</a>
-    <a href="index.specvak.php">Scheikunde</a>
+    <a href="index.specvak.php?subject=geo">Aardrijkskunde</a>
+    <a href="index.specvak.php?subject=eng">Engels</a>
+    <a href="index.specvak.php?subject=mat">Wiskunde</a>
+    <a href="index.specvak.php?subject=ned">Nederlands</a>
+    <a href="index.specvak.php?subject=his">Geschiedenis</a>
+    <a href="index.specvak.php?subject=bio">Biologie</a>
+    <a href="index.specvak.php?subject=eco">Economie</a>
+    <a href="index.specvak.php?subject=pe">Lichamelijke opvoeding</a>
+    <a href="index.specvak.php?subject=chem">Scheikunde</a>
   </div>
 
   <div class="schedule-and-leaderboard">

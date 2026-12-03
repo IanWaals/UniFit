@@ -1,4 +1,53 @@
-  <!DOCTYPE html>
+<?php
+
+include "src/dbConnect.php";
+$assignments = getAssignments();
+$subjects = getSubjects();
+
+$subjectOptions = [
+  "geo"  => 3,
+  "eng"  => 4,
+  "mat"  => 5,
+  "ned"  => 6,
+  "his"  => 2,
+  "bio"  => 7,
+  "eco"  => 9,
+  "pe"   => 10,
+  "chem" => 8,
+];
+
+$chosenSubject = $_GET['subject'] ?? "";
+
+if (!is_string($chosenSubject) || !isset($subjectOptions[$chosenSubject])) {
+  header("Location: index.php");
+  exit;
+}
+
+$subjectBridge = $subjectOptions[$chosenSubject];
+$subjectFinal = "";
+foreach ($subjects as $subject) {
+  if ($subjectBridge == $subject['subject_id']) {
+    $subjectFinal = $subject['subject_name'];
+  }
+}
+
+// get assignments for the chosen subject
+$subjectAssignments = [];
+foreach ($assignments as $assignment) {
+  if ($assignment['subject_id'] == $subjectBridge) {
+    $subjectAssignments[] = $assignment;
+  }
+}
+
+// pick a random one, only if there are any
+$specificAssignment = null;
+if (!empty($subjectAssignments)) {
+  $specificAssignment = $subjectAssignments[array_rand($subjectAssignments)];
+}
+
+?>
+
+<!DOCTYPE html>
   <html>
   <head>
     <title>UniFit</title>
@@ -30,33 +79,25 @@
   <div id="content">
 
     <div class="banner">
-      <h2>Geschiedenis</h2>
+      <h2><?php echo htmlspecialchars($subjectFinal); ?></h2>
     </div>
 
     <div class="subject-page">
 
       <h4 class="continue-label">Hier was je gebleven</h4>
-      <a href="index-bron.php" class="continue-card"><small>§4.2</small><br><b>Opdracht 6</b></a>
-
-      <div class="dropdown">
-        <button class="dropbtn" onclick="toggleDropdown()">Hoofdstukken <i class="fa fa-caret-down"></i></button>
-        <div class="dropdown-content">
-          <a href="#">H1: Tijd van ontdekkers en hervormbers</a>
-          <a href="#">H2: Tijd van regenten en vorsten</a>
-          <a href="#">H3: Tijd van pruiken en revoluties</a>
-          <a href="#">H4: Tijd van burgers en stoommachines</a>
-          <a href="#">H5: Tijd van wereldoorlogen</a>
-          <a href="#">H6: Tijd van televisie en computer</a>
-        </div>
-      </div>
+      <a href="index-bron.php" class="continue-card"><small>§4.2</small><br><b><?php echo htmlspecialchars($specificAssignment['assignment_name'] ?? 'Nog geen opdrachten'); ?></b></a>
 
       <div class="subject-columns">
 
         <div class="chapters">
-          <a href="index-bron.php">§5.1 Opkomst van fascisme en nationaalsocialisme</a>
+          <h4 class="continue-label">Alle hoofdstukken</h4>
+          <!-- <a href="index-bron.php">§5.1 Opkomst van fascisme en nationaalsocialisme</a>
           <a href="index-bron.php">§5.2 Het begin en verloop van de oorlog</a>
           <a href="index-bron.php">§5.3 Bezetting, verzet en de holocaust</a>
-          <a href="index-bron.php">§5.4 Het einde van de oorlog</a>
+          <a href="index-bron.php">§5.4 Het einde van de oorlog</a> -->
+          <?php foreach ($subjectAssignments as $assignment): ?>
+            <a href=""><?php echo htmlspecialchars($assignment['assignment_name']); ?></a>
+          <?php endforeach; ?>
         </div>
 
         <div class="practice">
