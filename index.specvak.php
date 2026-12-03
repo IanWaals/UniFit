@@ -1,25 +1,39 @@
 <?php
 
-$subjects = [
-  "geo"  => "Aardrijkskunde",
-  "eng"  => "Engels",
-  "mat"  => "Wiskunde",
-  "ned"  => "Nederlands",
-  "his"  => "Geschiedenis",
-  "bio"  => "Biologie",
-  "eco"  => "Economie",
-  "pe"   => "Lichamelijke opvoeding",
-  "chem" => "Scheikunde",
+include "src/dbConnect.php";
+$assignments = getAssignments();
+$subjects = getSubjects();
+
+$subjectOptions = [
+  "geo"  => 3,
+  "eng"  => 4,
+  "mat"  => 5,
+  "ned"  => 6,
+  "his"  => 2,
+  "bio"  => 7,
+  "eco"  => 9,
+  "pe"   => 10,
+  "chem" => 8,
 ];
 
 $chosenSubject = $_GET['subject'] ?? "";
 
-if (!is_string($chosenSubject) || !isset($subjects[$chosenSubject])) {
+if (!is_string($chosenSubject) || !isset($subjectOptions[$chosenSubject])) {
   header("Location: index.php");
   exit;
 }
 
-$subject = $subjects[$chosenSubject];
+$subject = $subjectOptions[$chosenSubject];
+
+//get random assignment from subject
+$subjectAssignments = [];
+foreach ($assignments as $assignment) {
+  if ($assignment['subject_id'] == $subject) {
+    array_push($subjectAssignments, $assignment)
+  } 
+}
+$specificAssignment = $subjectAssignments[rand(0, count($subjectAssignments))]
+var_dump($specificAssignment);
 
 ?>
 
