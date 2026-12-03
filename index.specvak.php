@@ -1,15 +1,15 @@
 <?php
 
 $subjects = [
-  "geo"  => "geography",
-  "eng"  => "english",
-  "mat"  => "mathematics",
-  "ned"  => "dutch",
-  "his"  => "history",
-  "bio"  => "biology",
-  "eco"  => "economics",
-  "pe"   => "physical education",
-  "chem" => "chemistry",
+  "geo"  => "Aardrijkskunde",
+  "eng"  => "Engels",
+  "mat"  => "Wiskunde",
+  "ned"  => "Nederlands",
+  "his"  => "Geschiedenis",
+  "bio"  => "Biologie",
+  "eco"  => "Economie",
+  "pe"   => "Lichamelijke opvoeding",
+  "chem" => "Scheikunde",
 ];
 
 $chosenSubject = $_GET['subject'] ?? "";
