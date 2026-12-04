@@ -15,6 +15,8 @@ The login logic runs server side in PHP (8.1+, with the curl extension). PHP tal
   - `bootstrap.php`: secure session cookies, CSRF tokens, security headers.
 - `storage/` is created automatically and must be writable by PHP.
 - `supabase/roles.sql`: SQL to run in Supabase for the teacher/student roles.
+- `supabase/link_users.sql`: SQL that links rows in `students` to their login (`u{student_nr}@unifit.org`).
+- `docs/adding-users.md`: manual for adding students and teachers.
 
 # Roles.
 Every user is a `teacher` or a `student`, stored in Supabase `app_metadata.role` (users can't change this themselves). Accounts named `{number}@teacher.unifit.org` become teachers automatically; everyone else (or anyone without a role) is a student. After logging in, `portal.php` sends each user to `teacher.php` or `student.php`. Every role-specific page must start with:
