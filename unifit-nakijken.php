@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+  
+<head>
+  <title>UniFit</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap">
+</head>
+<body>
+
+<div id="sidebar">
+  <div class="logo">UniFit</div>
+
+  <a href="#" class="active-page"><i class="fa fa-home"></i> Dashboard</a>
+  <a href="#"><i class="fa fa-book"></i> Vakken</a>
+  <a href="#"><i class="fa fa-calendar"></i> Rooster</a>
+  <a href="#"><i class="fa fa-trophy"></i> Leaderboard</a>
+  <a href="#"><i class="fa fa-folder-o"></i> Bronnen</a>
+  <a href="#"><i class="fa fa-line-chart"></i> Cijfers</a>
+
+  <div class="sidebar-bottom">
+    <a href="#"><i class="fa fa-cog"></i> Instellingen</a>
+    <a href="#"><i class="fa fa-question-circle-o"></i> Help</a>
+    <a href="#"><i class="fa fa-sign-out"></i> Log uit</a>
+  </div>
+</div>
+
+<button id="menu-button" onclick="toggleMenu()">☰</button>
+
+<div class="beter">
+<div class="extra">
+    <div class="container">
+    <div class="extra">
+      <div class="kleuredarkmode">
+        <h2>vraag:</h2>
+        <p1>de vraag</p1>
+<!--Database uit-->
+        </div>
+        <div class="onderkleuredarkmode">
+          <p1>andwoordll</p1>
+<!--database uit-->
+      </div>
+      <div class="onderkleuredarkmode">
+          <p1>feedback</p1>
+<!--database in-->
+      </div>
+      </div>
+      <div class="extra">
+    <div class="kleuredarkmode">
+        <h2>naam</h2>
+        <p1>text<br><br><br><br><br><br><br><br>
+        </p1>
+<!--database uit-->
+      </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="nextextra">
+    <div class="nextkleuredarkmode">
+      <p1>next</p1>
+<!--functie-->
+    </div>
+  </div>
+</div>
+</div>
+  
+<script>
+  function toggleMenu() {
+  var sidebar = document.getElementById("sidebar");
+  var menuButton = document.getElementById("menu-button");
+  var content = document.getElementById("content");
+
+  if (sidebar.style.width == "250px") {
+    sidebar.style.width = "0";
+    menuButton.style.marginLeft = "16px";
+    content.style.marginLeft = "0";
+  } else {
+    sidebar.style.width = "250px";
+    menuButton.style.marginLeft = "266px";
+    content.style.marginLeft = "250px";
+  }
+}
+</script>
+</body>
+</html>
