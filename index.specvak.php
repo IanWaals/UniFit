@@ -85,7 +85,7 @@ if (!empty($subjectAssignments)) {
     <div class="subject-page">
 
       <h4 class="continue-label">Hier was je gebleven</h4>
-      <a href="index-bron.php" class="continue-card"><small>§4.2</small><br><b><?php echo htmlspecialchars($specificAssignment['assignment_name'] ?? 'Nog geen opdrachten'); ?></b></a>
+      <a href="unifit-opdrachten.php?assignment=<?php echo $specificAssignment['assignment_id']; ?>" class="continue-card"><small>§4.2</small><br><b><?php echo htmlspecialchars($specificAssignment['assignment_name'] ?? 'Nog geen opdrachten'); ?></b></a>
 
       <div class="subject-columns">
 
@@ -96,7 +96,7 @@ if (!empty($subjectAssignments)) {
           <a href="index-bron.php">§5.3 Bezetting, verzet en de holocaust</a>
           <a href="index-bron.php">§5.4 Het einde van de oorlog</a> -->
           <?php foreach ($subjectAssignments as $assignment): ?>
-            <a href=""><?php echo htmlspecialchars($assignment['assignment_name']); ?></a>
+            <a href="unifit-opdrachten.php?assignment=<?php echo $specificAssignment['assignment_id']; ?>"><?php echo htmlspecialchars($assignment['assignment_name']); ?></a>
           <?php endforeach; ?>
         </div>
 
