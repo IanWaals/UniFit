@@ -96,7 +96,7 @@ if (!empty($subjectAssignments)) {
           <a href="index-bron.php">§5.3 Bezetting, verzet en de holocaust</a>
           <a href="index-bron.php">§5.4 Het einde van de oorlog</a> -->
           <?php foreach ($subjectAssignments as $assignment): ?>
-            <a href="unifit-opdrachten.php?assignment=<?php echo $specificAssignment['assignment_id']; ?>"><?php echo htmlspecialchars($assignment['assignment_name']); ?></a>
+            <a href="unifit-opdrachten.php?assignment=<?php echo $assignment['assignment_id']; ?>"><?php echo htmlspecialchars($assignment['assignment_name']); ?></a>
           <?php endforeach; ?>
         </div>
 
