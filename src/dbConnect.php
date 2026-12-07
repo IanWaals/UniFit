@@ -77,15 +77,14 @@ function getStudentAssignments() {
 
 function createStudentAssignment($type, $student_id, $badge_nr, $assignment_id, $grade) {
     $conn = dbConnect();
-    if (type == "quiz") {
-        $sql = $conn->query("INSERT INTO student_assignments (student_nr, badge_id, assignment_id, grade) VALUES (?, ?, ?, ?)");
-        $stmt = $pdo->prepare($sql);
+    if ($type == "quiz") {
+        $stmt = $conn->prepare("INSERT INTO student_assignments (student_nr, badge_nr, assignment_id, grade) VALUES (?, ?, ?, ?)");
         $stmt->execute([
             $student_id,
             $badge_nr,
             $assignment_id,
             $grade
-        ])
+        ]);
     }
 }
 

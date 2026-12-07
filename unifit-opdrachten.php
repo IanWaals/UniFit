@@ -4,7 +4,7 @@ session_start();
 
 require __DIR__ . "/src/dbConnect.php";
 
-$users = getUsers();
+$users = getStudents();
 $specificUser = $users[0];
 $teachers = getTeachers();
 $specificTeacher = $teachers[0];
@@ -88,7 +88,7 @@ if ($specificAssignment === null) {
 
         // 4/8 correct = 5, 8/8 correct = 10
         $score = round(($correctCount / $totalQuestions) * 10, 1);
-        createStudentAssignment($assignmentType, $specificUser, $specificTeacher, $specificAssignment, $score);
+        createStudentAssignment($assignmentType, $specificUser['student_nr'], $specificTeacher['badge_nr'], $specificAssignment['assignment_id'], $score);
 
     }
 } elseif ($specificAssignment['type'] == "essay") {
