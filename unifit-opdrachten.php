@@ -122,6 +122,7 @@ if ($specificAssignment === null) {
                 null,
                 $assignmentType == "essay" ? $essayText : null
             );
+            createNotification($specificUser['student_nr'], $specificTeacher['badge_nr'], "Grade assignment");
             header("Location: " . $_SERVER['REQUEST_URI']);
             exit;
         }
