@@ -1,6 +1,6 @@
 <?php
 
-include "src/dbConnect.php";
+require __DIR__ . "/src/dbConnect.php";
 $students = getStudents();
 $leaderboard = getLeaderBoard();
 $sampleStudent = $students[0];
