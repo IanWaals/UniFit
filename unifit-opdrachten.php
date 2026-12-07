@@ -2,14 +2,10 @@
 
 require __DIR__ . "/src/dbConnect.php";
 
+//assignments
 $assignments = getAssignments();
-$DBquestions = getIndividualQuestions();
-
 $assignmentId = $_GET['assignment'] ?? null;
 $specificAssignment = null;
-$questions = [];
-
-$currentQuestionId = 0;
 
 foreach ($assignments as $assignment) {
     if ($assignment['assignment_id'] == $assignmentId) {
@@ -18,13 +14,28 @@ foreach ($assignments as $assignment) {
     }
 }
 
-if ($specificAssignment !== null) {
-    foreach ($DBquestions as $question) {
-        if ($question['level_id'] == $specificAssignment['level_id'] && $question['subject_id'] == $specificAssignment['subject_id']) {
-            $questions[] = $question;
-        }
-    }
+$assignmentType = "";
+if ($specificAssignment['type'] == "quiz") {
+  $assignmentType = "quiz";
+  $DBquestions = getIndividualQuestions();
+  
+  $questions = [];
+  
+  $currentQuestionId = 0;
+  
+  if ($specificAssignment !== null) {
+      foreach ($DBquestions as $question) {
+          if ($question['level_id'] == $specificAssignment['level_id'] && $question['subject_id'] == $specificAssignment['subject_id']) {
+              $questions[] = $question;
+          }
+      }
+  }
+} elseif ($specificAssignment['type'] == essay) {
+  $assignmentType = "essay";
+} else {
+  $assignmentType = "presentation";
 }
+
 
 ?>
 
@@ -63,7 +74,7 @@ if ($specificAssignment !== null) {
 <div class="extra">
   <div class="extra">
     <div class="progressie">
-      <p>Voortgang</p>
+      <p><?php echo htmlspecialchars($assignmentType); ?></p>
 <!--progress-->
     </div>
   </div>
@@ -74,7 +85,7 @@ if ($specificAssignment !== null) {
     <div class="extra">
       <div class="kleuredarkmode">
         <h2>vraag:</h2>
-        <p1><?php echo $questions['currentQuestionId']['question']; ?></p1>
+        <p1><?php echo $questions[$currentQuestionId]['question']; ?></p1>
 <!--Database uit-->
         </div>
         <div class="onderkleuredarkmode">
@@ -83,12 +94,16 @@ if ($specificAssignment !== null) {
       </div>
       </div>
       <div class="extra">
-    <div class="kleuredarkmode">
-        <h2>naam</h2>
-        <p1>text<br><br><br><br><br><br><br><br>
-        </p1>
-<!--database uit-->
+    <?php 
+    if ($assignment != "quiz") {
+      ?>
+      <div class="kleuredarkmode">
+        <h2><?php echo $specificAssignment['assignment_name']; ?></h2>
+        <p1><?php echo $specificAssignment['description']; ?></p1>
       </div>
+      <?php
+    }
+    ?>
       </div>
     </div>
   </div>
