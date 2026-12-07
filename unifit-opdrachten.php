@@ -195,7 +195,7 @@ if ($specificAssignment === null) {
       <form id="quiz-form" method="post"></form>
         <?php
         for ($n = 1; $n <= 4; $n++) {
-            $answerText = $questions[$currentQuestionId]['answer_' . $n] ?? '';
+            $answerText = $questions[$currentQuestionId]['option_' . $n] ?? '';
             if ($answerText === '' || $answerText === null) continue;
             ?>
             <div class="onderkleuredarkmode">
