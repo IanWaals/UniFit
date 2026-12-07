@@ -1,3 +1,33 @@
+<?php
+
+require __DIR__ . "/src/dbConnect.php";
+
+$assignments = getAssignments();
+$DBquestions = getIndividualQuestions();
+
+$assignmentId = $_GET['assignment'] ?? null;
+$specificAssignment = null;
+$questions = [];
+
+$currentQuestionId = 0;
+
+foreach ($assignments as $assignment) {
+    if ($assignment['assignment_id'] == $assignmentId) {
+        $specificAssignment = $assignment;
+        break;
+    }
+}
+
+if ($specificAssignment !== null) {
+    foreach ($DBquestions as $question) {
+        if ($question['level_id'] == $specificAssignment['level_id']) {
+            $questions[] = $question;
+        }
+    }
+}
+
+?>
+
 <!DOCTYPE html>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <html>
@@ -33,7 +63,7 @@
 <div class="extra">
   <div class="extra">
     <div class="progressie">
-      <p> hallo</p>
+      <p>Voortgang</p>
 <!--progress-->
     </div>
   </div>
@@ -44,7 +74,7 @@
     <div class="extra">
       <div class="kleuredarkmode">
         <h2>vraag:</h2>
-        <p1>de vraag</p1>
+        <p1><?php echo $questions['question']; ?></p1>
 <!--Database uit-->
         </div>
         <div class="onderkleuredarkmode">
