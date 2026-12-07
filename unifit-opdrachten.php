@@ -20,7 +20,7 @@ foreach ($assignments as $assignment) {
 
 if ($specificAssignment !== null) {
     foreach ($DBquestions as $question) {
-        if ($question['level_id'] == $specificAssignment['level_id']) {
+        if ($question['level_id'] == $specificAssignment['level_id'] && $question['subject_id'] == $specificAssignment['subject_id']) {
             $questions[] = $question;
         }
     }
@@ -74,7 +74,7 @@ if ($specificAssignment !== null) {
     <div class="extra">
       <div class="kleuredarkmode">
         <h2>vraag:</h2>
-        <p1><?php echo $questions['question']; ?></p1>
+        <p1><?php echo $questions['currentQuestionId']['question']; ?></p1>
 <!--Database uit-->
         </div>
         <div class="onderkleuredarkmode">
