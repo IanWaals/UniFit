@@ -30,7 +30,7 @@ if ($specificAssignment['type'] == "quiz") {
           }
       }
   }
-} elseif ($specificAssignment['type'] == essay) {
+} elseif ($specificAssignment['type'] == "essay") {
   $assignmentType = "essay";
 } else {
   $assignmentType = "presentation";
@@ -94,38 +94,24 @@ if ($specificAssignment['type'] == "quiz") {
       </div>
       </div>
       <div class="extra">
-    <?php 
-    if ($assignment != "quiz") {
-      ?>
       <div class="kleuredarkmode">
         <h2><?php echo $specificAssignment['assignment_name']; ?></h2>
         <p1><?php echo $specificAssignment['description']; ?></p1>
       </div>
-      <?php
-    }
-    ?>
       </div>
     </div>
   </div>
 </div>
-  
-  <div class="nextextra">
-    <div class="nextkleuredarkmode">
-      <p1>next</p1>
-<!--functie-->
-    </div>
-  </div>
-  </div>
 
-  
-  <div class="nextextra">
-    <div class="nextkleuredarkmode">
-      <p1>next</p1>
-<!--functie-->
-    </div>
+<div class="nextextra">
+  <div class="nextkleurdarkmode">
+    submit
   </div>
-  <script>
-  function toggleMenu() {
+</div>
+
+
+<script>
+function toggleMenu() {
   var sidebar = document.getElementById("sidebar");
   var menuButton = document.getElementById("menu-button");
   var content = document.getElementById("content");
