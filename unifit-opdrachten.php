@@ -4,6 +4,11 @@ session_start();
 
 require __DIR__ . "/src/dbConnect.php";
 
+$users = getUsers();
+$specificUser = $users[0];
+$teachers = getTeachers();
+$specificTeacher = $teachers[0];
+
 //assignments
 $assignments = getAssignments();
 $assignmentId = $_GET['assignment'] ?? null;
@@ -62,9 +67,6 @@ if ($specificAssignment === null) {
             ];
             $_SESSION[$key]['current'] = $index + 1;
 
-            // TODO: if you want to store the response in the database as well,
-            // call your own insert function here, e.g.
-            // saveResponse($userId, $assignmentId, $questions[$index]['question_id'], $_POST['choice']);
         }
         // Post/Redirect/Get so a refresh doesn't resubmit the answer
         header("Location: " . $_SERVER['REQUEST_URI']);
@@ -86,6 +88,8 @@ if ($specificAssignment === null) {
 
         // 4/8 correct = 5, 8/8 correct = 10
         $score = round(($correctCount / $totalQuestions) * 10, 1);
+        createStudentAssignment($assignmentType, $specificUser, $specificTeacher, $specificAssignment, $score);
+
     }
 } elseif ($specificAssignment['type'] == "essay") {
     $assignmentType = "essay";
@@ -102,13 +106,6 @@ if ($specificAssignment === null) {
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap">
   <link rel="stylesheet" href="unifit-opdrachten.css">
-  <style>
-    .onderkleuredarkmode label { display: block; cursor: pointer; width: 100%; }
-    .onderkleuredarkmode input[type="radio"] { margin-right: 8px; }
-    button.nextkleuredarkmode { font-family: inherit; font-size: inherit; color: inherit; border: none; cursor: pointer; }
-    .quiz-result { text-align: center; }
-    .quiz-result .score { font-size: 3rem; font-weight: 700; }
-  </style>
 </head>
 <body>
 
@@ -250,7 +247,7 @@ function toggleMenu() {
     menuButton.style.marginLeft = "266px";
     content.style.marginLeft = "250px";
   }
-}
+}1
 </script>
 </body>
 </html>

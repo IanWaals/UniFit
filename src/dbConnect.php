@@ -75,6 +75,20 @@ function getStudentAssignments() {
     return $student_assignments;
 }
 
+function createStudentAssignment($type, $student_id, $badge_nr, $assignment_id, $grade) {
+    $conn = dbConnect();
+    if (type == "quiz") {
+        $sql = $conn->query("INSERT INTO student_assignments (student_nr, badge_id, assignment_id, grade) VALUES (?, ?, ?, ?)");
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([
+            $student_id,
+            $badge_nr,
+            $assignment_id,
+            $grade
+        ])
+    }
+}
+
 function getStudentLevels() {
     $conn = dbConnect();
     $stmt = $conn->query("SELECT * FROM student_levels");
