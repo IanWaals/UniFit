@@ -192,7 +192,7 @@ if ($specificAssignment === null) {
         <p1><?php echo htmlspecialchars($questions[$currentQuestionId]['question']); ?></p1>
       </div>
 
-      <form id="quiz-form" method="post">
+      <form id="quiz-form" method="post"></form>
         <?php
         for ($n = 1; $n <= 4; $n++) {
             $answerText = $questions[$currentQuestionId]['answer_' . $n] ?? '';
@@ -200,12 +200,11 @@ if ($specificAssignment === null) {
             ?>
             <div class="onderkleuredarkmode">
               <label>
-                <input type="radio" name="choice" value="<?php echo htmlspecialchars($answerText); ?>" required>
+                <input type="radio" form="quiz-form" name="choice" value="<?php echo htmlspecialchars($answerText); ?>" required>
                 <p1><?php echo htmlspecialchars($answerText); ?></p1>
               </label>
             </div>
         <?php } ?>
-      </form>
 
 <?php } elseif ($specificAssignment !== null) { ?>
 
