@@ -144,3 +144,11 @@ body {
 body {
     background: linear-gradient(135deg, #344B32, #1B251C);
 }
+
+.essay-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  font-family: 'Poppins', sans-serif;
+  resize: vertical;
+}

@@ -75,17 +75,17 @@ function getStudentAssignments() {
     return $student_assignments;
 }
 
-function createStudentAssignment($type, $student_id, $badge_nr, $assignment_id, $grade) {
+function createStudentAssignment($type, $student_id, $badge_nr, $assignment_id, $grade, $essay_text = null) {
     $conn = dbConnect();
-    if ($type == "quiz") {
-        $stmt = $conn->prepare("INSERT INTO student_assignments (student_nr, badge_nr, assignment_id, grade) VALUES (?, ?, ?, ?)");
-        $stmt->execute([
-            $student_id,
-            $badge_nr,
-            $assignment_id,
-            $grade
-        ]);
-    }
+    $stmt = $conn->prepare("INSERT INTO student_assignments (student_nr, badge_nr, assignment_id, grade, essay_text) VALUES (?, ?, ?, ?, ?)");
+    $stmt->execute([$student_id, $badge_nr, $assignment_id, $grade, $essay_text]);
+}
+
+function hasSubmittedAssignment($student_id, $assignment_id) {
+    $conn = dbConnect();
+    $stmt = $conn->prepare("SELECT 1 FROM student_assignments WHERE student_nr = ? AND assignment_id = ? LIMIT 1");
+    $stmt->execute([$student_id, $assignment_id]);
+    return (bool) $stmt->fetchColumn();
 }
 
 function getStudentLevels() {

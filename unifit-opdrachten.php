@@ -29,6 +29,9 @@ $quizFinished = false;
 $score = null;
 $correctCount = 0;
 $userAnswers = [];
+$submitted = false;
+$essayText = '';
+$error = '';
 
 if ($specificAssignment === null) {
     $assignmentType = "unknown";
@@ -66,7 +69,6 @@ if ($specificAssignment === null) {
                 'chosen'      => $_POST['choice'],
             ];
             $_SESSION[$key]['current'] = $index + 1;
-
         }
         // Post/Redirect/Get so a refresh doesn't resubmit the answer
         header("Location: " . $_SERVER['REQUEST_URI']);
@@ -88,14 +90,48 @@ if ($specificAssignment === null) {
 
         // 4/8 correct = 5, 8/8 correct = 10
         $score = round(($correctCount / $totalQuestions) * 10, 1);
-        createStudentAssignment($assignmentType, $specificUser['student_nr'], $specificTeacher['badge_nr'], $specificAssignment['assignment_id'], $score);
 
+        // Only save once, not on every refresh
+        if (empty($_SESSION[$key]['saved'])) {
+            createStudentAssignment(
+                $assignmentType,
+                $specificUser['student_nr'],
+                $specificTeacher['badge_nr'],
+                $specificAssignment['assignment_id'],
+                $score
+            );
+            $_SESSION[$key]['saved'] = true;
+        }
     }
-} elseif ($specificAssignment['type'] == "essay") {
-    $assignmentType = "essay";
+} elseif ($specificAssignment['type'] == "essay" || $specificAssignment['type'] == "presentation") {
+    $assignmentType = $specificAssignment['type'];
+    $submitted = hasSubmittedAssignment($specificUser['student_nr'], $specificAssignment['assignment_id']);
+
+    if (!$submitted && $_SERVER['REQUEST_METHOD'] === 'POST') {
+        $essayText = trim($_POST['essay'] ?? '');
+
+        if ($assignmentType == "essay" && $essayText === '') {
+            $error = "Je essay is nog leeg.";
+        } else {
+            // Grade stays NULL until the teacher fills it in
+            createStudentAssignment(
+                $assignmentType,
+                $specificUser['student_nr'],
+                $specificTeacher['badge_nr'],
+                $specificAssignment['assignment_id'],
+                null,
+                $assignmentType == "essay" ? $essayText : null
+            );
+            header("Location: " . $_SERVER['REQUEST_URI']);
+            exit;
+        }
+    }
 } else {
-    $assignmentType = "presentation";
+    $assignmentType = "unknown";
 }
+
+$showQuizButton = $assignmentType == "quiz" && $totalQuestions > 0 && !$quizFinished;
+$showSubmitButton = ($assignmentType == "essay" || $assignmentType == "presentation") && !$submitted;
 
 ?>
 
@@ -203,11 +239,29 @@ if ($specificAssignment === null) {
             </div>
         <?php } ?>
 
-<?php } elseif ($specificAssignment !== null) { ?>
+<?php } elseif ($submitted) { ?>
 
       <div class="kleuredarkmode">
-        <h2>vraag:</h2>
-        <p1>Deze opdracht heeft geen quizvragen.</p1>
+        <h2>Ingeleverd</h2>
+        <p1>Je opdracht is ingeleverd. De docent geeft later een cijfer.</p1>
+      </div>
+
+<?php } elseif ($assignmentType == "essay") { ?>
+
+      <div class="kleuredarkmode">
+        <h2>Jouw essay:</h2>
+        <?php if ($error !== '') { ?><p><?php echo htmlspecialchars($error); ?></p><?php } ?>
+        <form id="essay-form" method="post">
+          <textarea name="essay" class="essay-input" rows="15" required><?php echo htmlspecialchars($essayText); ?></textarea>
+        </form>
+      </div>
+
+<?php } elseif ($assignmentType == "presentation") { ?>
+
+      <div class="kleuredarkmode">
+        <h2>Presentatie</h2>
+        <p1>Klik op "inleveren" als je klaar bent met deze opdracht.</p1>
+        <form id="presentation-form" method="post"></form>
       </div>
 
 <?php } ?>
@@ -223,10 +277,16 @@ if ($specificAssignment === null) {
   </div>
 </div>
 
-<?php if ($assignmentType == "quiz" && $totalQuestions > 0 && !$quizFinished) { ?>
+<?php if ($showQuizButton || $showSubmitButton) { ?>
 <div class="nextextra">
-  <button type="submit" form="quiz-form" class="nextkleuredarkmode">
-    <?php echo ($currentQuestionId + 1 >= $totalQuestions) ? "afronden" : "submit"; ?>
+  <button type="submit" form="<?php echo $assignmentType; ?>-form" class="nextkleuredarkmode">
+    <?php
+    if ($showSubmitButton) {
+        echo "inleveren";
+    } else {
+        echo ($currentQuestionId + 1 >= $totalQuestions) ? "afronden" : "submit";
+    }
+    ?>
   </button>
 </div>
 <?php } ?>
@@ -247,7 +307,7 @@ function toggleMenu() {
     menuButton.style.marginLeft = "266px";
     content.style.marginLeft = "250px";
   }
-}1
+}
 </script>
 </body>
 </html>
