@@ -34,6 +34,10 @@ $sampleStudent = $students[0];
   </div>
 </div>
 
+<div>
+  <button id="menu-button" onclick="toggleMenu()">☰</button>
+</div>
+
 <div id="content">
 
   <h1>Vakken</h1>
