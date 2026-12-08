@@ -63,7 +63,7 @@ function getNotifications() {
 
 function createNotification($student_nr, $badge_nr, $type) {
     $conn = dbConnect();
-    $stmt = $conn->prepare("INSERT INTO notifications (student_nr, badge_nr, 'type') VALUES (?, ?, ?)");
+    $stmt = $conn->prepare('INSERT INTO notifications (student_nr, badge_nr, "type") VALUES (?, ?, ?, NOW())');
     $stmt->execute([$student_nr, $badge_nr, $type]);
 }
 
