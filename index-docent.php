@@ -3,6 +3,7 @@
 include "src/dbConnect.php";
 $teachers = getTeachers();
 $subjects = getSubjects();
+$students = getStudents();
 $notifications = getNotifications();
 $sampleTeacher = $teachers[0];
 
