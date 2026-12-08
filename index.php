@@ -34,11 +34,6 @@ $sampleStudent = $students[0];
   </div>
 </div>
 
-<div>
-  <button id="menu-button" onclick="toggleMenu()">☰</button>
-  <p>Welcome to UniFit, <?php echo $sampleStudent['full_name'] ?></p>
-</div>
-
 <div id="content">
 
   <h1>Vakken</h1>
