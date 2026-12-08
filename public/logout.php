@@ -12,7 +12,7 @@ start_session();
 send_security_headers();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    redirect('portal.php');
+    redirect(config()['after_login_url']);
 }
 csrf_check();
 
@@ -20,4 +20,4 @@ if (has_auth()) {
     supabase_logout($_SESSION['auth']['access_token']);
 }
 destroy_session();
-redirect('login.php');
+redirect(config()['login_url']);

@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($email === '' || $password === '' || strlen($email) > 254 || strlen($password) > 1024) {
         flash('Please put in your credentials.', 'error');
-        redirect('login.php');
+        redirect(config()['login_url']);
     }
 
     $result = guarded_login($email, $password);
@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 // Generic message on purpose: don't reveal whether the account exists.
                 flash('Wrong credentials entered or invalid user.', 'error');
         }
-        redirect('login.php');
+        redirect(config()['login_url']);
     }
 
     // 4. Successful login (Flowchart: Welcome back / Unlock portal / Reset counter)
@@ -111,7 +111,7 @@ $disabled = $lockoutSeconds > 0 ? ' disabled' : '';
                 <div class="extra">
                     <h1 id="login-box-title">Please sign in with your Unifit account.</h1>
 
-                    <form id="login-form" method="post" action="login.php" novalidate
+                    <form id="login-form" method="post" action="<?= e(config()['login_url']) ?>" novalidate
                           data-lockout-seconds="<?= $lockoutSeconds ?>">
                         <?= csrf_field() ?>
 

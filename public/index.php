@@ -8,4 +8,4 @@ require __DIR__ . '/../src/bootstrap.php';
 require __DIR__ . '/../src/supabase.php';
 
 start_session();
-redirect(has_auth() ? 'portal.php' : 'login.php');
+redirect(has_auth() ? config()['after_login_url'] : config()['login_url']);

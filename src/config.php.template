@@ -9,11 +9,15 @@ return [
     'app_version'       => '2.0.0',
 
     // URLs as the browser sees them. For local testing (./test.sh) keep the defaults.
-    // On the server with the login under /auth/ and the dashboard at /, use:
-    //   'after_login_url' => '/',  'login_url' => '/auth/login.php',  'logout_url' => '/auth/logout.php'
+    // On the server with the login under /auth/ and the dashboards at /, use:
+    //   'after_login_url' => '/auth/portal.php',  'login_url' => '/auth/login.php',  'logout_url' => '/auth/logout.php',
+    //   'student_home' => '/',  'teacher_home' => '/index-docent.php'
+    // Keep after_login_url pointing at portal.php: it sends each user to the home page for their role.
     'after_login_url' => 'portal.php',      // where to go after logging in
     'login_url'       => '/login.php',      // used by require_login.php to send visitors to the login page
     'logout_url'      => '/logout.php',     // used by the logout button on protected pages
+    'student_home'    => 'student.php',     // where portal.php sends students
+    'teacher_home'    => 'teacher.php',     // where portal.php sends teachers
 
     // Test mode: fakes the Supabase login so the page can be tested without a server.
     // SET TO false BEFORE DEPLOYING.
