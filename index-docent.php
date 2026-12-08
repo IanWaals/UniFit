@@ -96,17 +96,14 @@ $sampleTeacher = $teachers[0];
           </tr>
           <?php
           foreach ($notifications as $notification) {
-            if ($notification['badge_nr'] == $specificTeacher['badge_nr']) {
               foreach ($students as $student) {
-                if ($notification['student_id'] == $student['student_id']) {
-                  ?>
-                  <tr>
-                    <td><?php echo $student['full_name']; ?></td>
-                    <td><?php echo $notification['type']; ?></td>
-                    <td><?php echo $notification['created_at']; ?></td>
-                  </tr>
-                  <?php
-                }
+                ?>
+                <tr>
+                  <td><?php echo $student['full_name']; ?></td>
+                  <td><?php echo $notification['type']; ?></td>
+                  <td><?php echo $notification['created_at']; ?></td>
+                </tr>
+                <?php
               }
             }
           }
