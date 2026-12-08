@@ -37,7 +37,7 @@ $sampleTeacher = $teachers[0];
 
 <div id="content">
 
-  <h1><?php echo $subjects[$specificTeacher['subject_id'] + 1]['subject_name']; ?></h1> <!--  print subject name -->
+  <h1><?php echo $subjects[$sampleTeacher['subject_id'] + 1]['subject_name']; ?></h1>
   <div class="subjects-list">
     <a href="#">Hoofdstuk 1: Getallen</a>
     <a href="#">Hoofdstuk 2: Algebra</a>
@@ -96,20 +96,16 @@ $sampleTeacher = $teachers[0];
           </tr>
           <?php
           foreach ($notifications as $notification) {
-            if ($notification['badge_nr'] == $specificTeacher['badge_nr']) {
-              foreach ($students as $student) {
-                if ($notification['student_id'] == $student['student_id']) {
-                  ?>
-                  <tr>
-                    <td><?php echo $student['full_name']; ?></td>
-                    <td><?php echo $notification['type']; ?></td>
-                    <td><?php echo $notification['created_at']; ?></td>
-                  </tr>
-                  <?php
-                }
+            foreach ($students as $student) {
+              ?>
+              <tr>
+                <td><?php echo $student['full_name']; ?></td>
+                <td><?php echo $notification['type']; ?></td>
+                <td><?php echo $notification['created_at']; ?></td>
+              </tr>
+              <?php
               }
             }
-          }
           ?>
         </table>
       </div>
