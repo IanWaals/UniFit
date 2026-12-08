@@ -1,5 +1,7 @@
 <?php
 
+require '/srv/Unifit-login-portal/src/require_login.php';
+require_role($unifitUser, 'student');
 require __DIR__ . "/src/dbConnect.php";
 $students = getStudents();
 $leaderboard = getLeaderBoard();

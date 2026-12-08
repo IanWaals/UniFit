@@ -1,5 +1,7 @@
 <?php
 
+require '/srv/Unifit-login-portal/src/require_login.php';
+require_role($unifitUser, 'teacher');
 include "src/dbConnect.php";
 $teachers = getTeachers();
 $subjects = getSubjects();
